@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alien Scanner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#0f172a;
+      color:#fff;
+    }
+    .modal {
+      background:#111827;
+      border-radius:16px;
+      padding:30px;
+      width:70%;              /* takes 70% width of screen */
+      height:70%;             /* takes 70% height of screen */
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+    }
+    h1 { margin:0 0 14px; font-size:28px; }
+    p.lead { margin:0 0 20px; color:#cfe8ff; font-size:16px; }
+    button {
+      background:#3b82f6;
+      border:none;
+      padding:12px 20px;
+      border-radius:10px;
+      color:white;
+      font-weight:600;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:disabled { opacity:0.5; cursor:default; }
+    .status { margin-top:20px; font-size:15px; color:#a7bcd6; min-height:22px; }
+    iframe {
+      width:100%;
+      height:60%;
+      margin-top:20px;
+      border-radius:12px;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="modal">
+    <h1>Pop-up: Scan Aliens</h1>
+    <p class="lead">Ready to scan the skies for extraterrestrial offers.</p>
+
+    <button id="startBtn">Start Scan</button>
+    <div class="status" id="status"></div>
+
+    <!-- YouTube video embed -->
+    <iframe id="ytVideo"
+            src="https://www.youtube.com/embed/-LGwJQOsL3w?si=ffIcQu-aAGemdWnk"
+            title="YouTube video" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+    </iframe>
+  </div>
+
+<script>
+  const messages = [
+    "scanning for aliens ...",
+    "checking Swiggy for discount ...",
+    "attempting a telepathic handshake with aliens ...",
+    "Dhoni announced to play one more IPL ...",
+    "RCB won this year :( ...",
+    "calibrating quantum mechanics ..."
+  ];
+
+  const startBtn = document.getElementById('startBtn');
+  const statusEl = document.getElementById('status');
+  const ytVideo = document.getElementById('ytVideo');
+
+  function runSequence() {
+    startBtn.disabled = true;
+    let idx = 0;
+    const delay = 2000;
+    statusEl.textContent = messages[idx];
+
+    function nextStep() {
+      idx++;
+      if (idx < messages.length) {
+        statusEl.textContent = messages[idx];
+        setTimeout(nextStep, delay);
+      } else {
+        statusEl.textContent = "playing result video ...";
+        setTimeout(() => {
+          ytVideo.style.display = "block";
+          ytVideo.src += "&autoplay=1&mute=1"; // autoplay safely (muted)
+        }, delay);
+      }
+    }
+    setTimeout(nextStep, delay);
+  }
+
+  startBtn.addEventListener('click', runSequence);
+</script>
+
+</body>
+</html>
